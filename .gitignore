@@ -1,0 +1,13 @@
+# 本地虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.tmp/
+
+# 运行期数据（含数据库、抓取缓存、职位源、飞书配置）
+data/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
