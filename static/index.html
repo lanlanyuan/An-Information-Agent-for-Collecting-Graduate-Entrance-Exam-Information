@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研序 · 研究生工作台</title>
+<meta name="description" content="面向研究生的文献、论文、日程、求职与心理支持一站式工作台，支持飞书推送。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.2 7.2 15.8 7M7.3 8.1l3.4 7.7M16.7 9.1l-3.4 6.7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Z"/><path d="m14 6 3 3"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c2.5 2 9.5 2 12 0v-5M22 9v5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.6 0L12 6.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1H21v4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 19h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9m0 0 4 4m-4-4-4 4M4 5h16"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.7l6.2-.9L12 3Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="15" y="15" width="6" height="6" rx="1.6"/><path d="M9 6h5a3 3 0 0 1 3 3v6"/><path d="M6 9v6a3 3 0 0 0 3 3h6"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">研</div>
+      <div class="brand-text">
+        <strong>研序</strong>
+        <span>GRAD DESK</span>
+      </div>
+    </div>
+
+    <div class="side-profile" id="side-profile">
+      <div class="avatar" id="profile-avatar">研</div>
+      <div class="side-profile-text">
+        <strong id="profile-name">研究生</strong>
+        <span id="profile-major">加载中…</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-label">今日</div>
+      <button class="nav-item active" data-view="overview"><svg><use href="#i-overview"/></svg><span>总览</span></button>
+
+      <div class="nav-label">研究</div>
+      <button class="nav-item" data-view="library"><svg><use href="#i-book"/></svg><span>文献库</span><i class="nav-badge" id="badge-papers">0</i></button>
+      <button class="nav-item" data-view="graph"><svg><use href="#i-graph"/></svg><span>逻辑网络</span></button>
+      <button class="nav-item" data-view="studio"><svg><use href="#i-pen"/></svg><span>论文工坊</span></button>
+      <button class="nav-item" data-view="journals"><svg><use href="#i-compass"/></svg><span>期刊与投稿</span></button>
+      <button class="nav-item" data-view="knowledge"><svg><use href="#i-stack"/></svg><span>教材知识库</span></button>
+      <button class="nav-item" data-view="datasets"><svg><use href="#i-db"/></svg><span>公开数据集</span></button>
+
+      <div class="nav-label">智能</div>
+      <button class="nav-item" data-view="ai"><svg><use href="#i-bolt"/></svg><span>AI 学习</span></button>
+      <button class="nav-item" data-view="workflow"><svg><use href="#i-flow"/></svg><span>科研工作流</span></button>
+
+      <div class="nav-label">学业</div>
+      <button class="nav-item" data-view="planner"><svg><use href="#i-calendar"/></svg><span>日程与任务</span><i class="nav-badge warn" id="badge-tasks">0</i></button>
+      <button class="nav-item" data-view="courses"><svg><use href="#i-cap"/></svg><span>课程绩点</span></button>
+
+      <div class="nav-label">发展</div>
+      <button class="nav-item" data-view="career"><svg><use href="#i-brief"/></svg><span>求职面试</span></button>
+      <button class="nav-item" data-view="mind"><svg><use href="#i-heart"/></svg><span>心理支持</span></button>
+
+      <div class="nav-label">系统</div>
+      <button class="nav-item" data-view="feishu"><svg><use href="#i-send"/></svg><span>飞书中心</span><i class="nav-dot" id="feishu-dot"></i></button>
+      <button class="nav-item" data-view="settings"><svg><use href="#i-gear"/></svg><span>数据设置</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-foot-line"><span class="dot" id="foot-feishu-dot"></span><span id="foot-feishu-text">飞书未连接</span></div>
+      <div class="side-foot-line muted">本地优先 · 数据不上云</div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" title="菜单"><svg><use href="#i-menu"/></svg></button>
+        <div class="title-block">
+          <h1 id="view-title">总览</h1>
+          <p id="view-subtitle">今天该做什么，一屏看清</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="searchbox" id="searchbox">
+          <svg><use href="#i-search"/></svg>
+          <input id="global-search" type="text" placeholder="搜索文献 / 任务 / 岗位…" autocomplete="off">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="focus-timer" id="focus-timer" title="点击开始 / 暂停专注计时">
+          <svg><use href="#i-clock"/></svg>
+          <span id="focus-time">25:00</span>
+          <button class="focus-reset" id="focus-reset" title="重置">↺</button>
+        </div>
+        <div class="today-chip" id="today-chip"></div>
+      </div>
+    </header>
+
+    <div class="views">
+      <section class="view active" id="view-overview"></section>
+      <section class="view" id="view-library"></section>
+      <section class="view" id="view-graph"></section>
+      <section class="view" id="view-studio"></section>
+      <section class="view" id="view-journals"></section>
+      <section class="view" id="view-knowledge"></section>
+      <section class="view" id="view-datasets"></section>
+      <section class="view" id="view-ai"></section>
+      <section class="view" id="view-workflow"></section>
+      <section class="view" id="view-planner"></section>
+      <section class="view" id="view-courses"></section>
+      <section class="view" id="view-career"></section>
+      <section class="view" id="view-mind"></section>
+      <section class="view" id="view-feishu"></section>
+      <section class="view" id="view-settings"></section>
+    </div>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/library.js"></script>
+<script src="js/views/graph.js"></script>
+<script src="js/views/studio.js"></script>
+<script src="js/views/journals.js"></script>
+<script src="js/views/knowledge.js"></script>
+<script src="js/views/datasets.js"></script>
+<script src="js/views/ai.js"></script>
+<script src="js/views/workflow.js"></script>
+<script src="js/views/planner.js"></script>
+<script src="js/views/courses.js"></script>
+<script src="js/views/career.js"></script>
+<script src="js/views/mind.js"></script>
+<script src="js/views/feishu.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

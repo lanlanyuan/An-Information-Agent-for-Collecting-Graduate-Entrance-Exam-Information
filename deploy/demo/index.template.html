@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研序 · 在线演示</title>
+<meta name="description" content="研序工作台在线演示：AI 学习、科研工作流、教材知识库（RAG）、公开数据集，全部带出处。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<!--SPRITE-->
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">研</div>
+      <div class="brand-text">
+        <strong>研序</strong>
+        <span>DEMO</span>
+      </div>
+    </div>
+
+    <div class="side-profile">
+      <div class="avatar">研</div>
+      <div class="side-profile-text">
+        <strong>访客</strong>
+        <span>在线演示 · 纯前端</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-label">开始</div>
+      <button class="nav-item active" data-view="home"><svg><use href="#i-star"/></svg><span>首页</span></button>
+
+      <div class="nav-label">智能</div>
+      <button class="nav-item" data-view="ai"><svg><use href="#i-bolt"/></svg><span>AI 学习</span></button>
+      <button class="nav-item" data-view="workflow"><svg><use href="#i-flow"/></svg><span>科研工作流</span></button>
+
+      <div class="nav-label">研究</div>
+      <button class="nav-item" data-view="knowledge"><svg><use href="#i-stack"/></svg><span>教材知识库</span></button>
+      <button class="nav-item" data-view="datasets"><svg><use href="#i-db"/></svg><span>公开数据集</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-foot-line"><span class="dot on"></span><span>演示数据已就绪</span></div>
+      <div class="side-foot-line muted">纯前端 · 不连接后端</div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" title="菜单"><svg><use href="#i-menu"/></svg></button>
+        <div class="title-block">
+          <h1 id="view-title">研序 · 在线演示</h1>
+          <p id="view-subtitle">四个新模块的入口</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="today-chip" id="today-chip"></div>
+      </div>
+    </header>
+
+    <div class="views">
+      <div class="demo-banner">
+        <b>在线演示版</b>
+        <span>数据为示例或构建时快照，写入只保存在你的浏览器；教材为自写示例文本，非任何教材原文。</span>
+      </div>
+      <section class="view active" id="view-home">
+        <div class="home-hero">
+          <h2>四个模块，直接点进去试。</h2>
+          <p>学 AI、把科研拆成流程、用教材原文问答、找国内公开数据。每个页面都会标出处，并提醒你回到原文核对。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#ai">AI 学习</a>
+            <a class="btn" href="#workflow">科研工作流</a>
+            <a class="btn primary" href="#knowledge">教材知识库</a>
+            <a class="btn" href="#datasets">公开数据集</a>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-ai"></section>
+      <section class="view" id="view-workflow"></section>
+      <section class="view" id="view-knowledge"></section>
+      <section class="view" id="view-datasets"></section>
+    </div>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+
+<script src="js/api.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views/ai.js"></script>
+<script src="js/views/workflow.js"></script>
+<script src="js/views/knowledge.js"></script>
+<script src="js/views/datasets.js"></script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>
